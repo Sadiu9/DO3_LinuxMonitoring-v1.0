@@ -135,9 +135,9 @@ UPTIME="${colour_name}${bgc_name}UPTIME$dc = $colour_value$bgc_value$(uptime -p)
 
 UPTIME_SEC="${colour_name}${bgc_name}UPTIME_SEC$dc = $colour_value$bgc_value$(cat /proc/uptime | awk '{print $1}')$dc"
 
-IP="${colour_name}${bgc_name}IP$dc = $colour_value$bgc_value$(ip -4 a show wlp1s0 | grep inet | awk '{print $2}')$dc"
+IP="${colour_name}${bgc_name}IP$dc = $colour_value$bgc_value$(ip -4 a show enp0s3 | grep inet | awk '{print $2}')$dc"
 
-MASK="${colour_name}${bgc_name}MASK$dc = $colour_value$bgc_value$(ifconfig wlp1s0 | grep mask | awk '{print $4}')$dc"
+MASK="${colour_name}${bgc_name}MASK$dc = $colour_value$bgc_value$(ifconfig enp0s3 | grep mask | awk '{print $4}')$dc"
 
 GATEWAY="${colour_name}${bgc_name}GATEWAY$dc = $colour_value$bgc_value$(ip -4 r | grep default)$dc"
 

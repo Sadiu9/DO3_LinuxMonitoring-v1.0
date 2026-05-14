@@ -9,8 +9,8 @@ time=$(date | awk '{print $3}')" "$(date | awk '{print $2}')" "$(date | awk '{pr
 DATE="DATE = $time"
 UPTIME="UPTIME = $(uptime -p)"
 UPTIME_SEC="UPTIME_SEC = $(cat /proc/uptime | awk '{print $1}')"
-IP="IP = $(ip -4 a show wlp1s0 | grep inet | awk '{print $2}')"
-MASK="MASK = $(ifconfig wlp1s0 | grep mask | awk '{print $4}')"
+IP="IP = $(ip -4 a show enp0s3 | grep inet | awk '{print $2}')"
+MASK="MASK = $(ifconfig enp0s3 | grep mask | awk '{print $4}')"
 GATEWAY="GATEWAY = $(ip -4 r | grep default)"
 ram_in_mb=$(LC_ALL=C free -m | grep Mem: | awk '{print $2}')
 ram_total=$(echo "scale = 3; $ram_in_mb/1024" | bc -l)
